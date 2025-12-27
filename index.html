@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calm Paradise Site</title>
+<style>
+/* BODY & BACKGROUND */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #c8e6c9 0%, #e0f7fa 100%);
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* FLOATING SHAPES */
+.floating {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.2;
+    animation: float 10s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes float {
+    0% { transform: translateY(0) translateX(0);}
+    50% { transform: translateY(-20px) translateX(20px);}
+    100% { transform: translateY(0) translateX(0);}
+}
+
+/* CONTAINER */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+/* PLAYLIST */
+.playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+.song {
+    display: flex;
+    gap: 15px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 15px;
+    padding: 10px;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.song:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.album-cover {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+.album-cover:hover img {
+    transform: scale(1.05);
+}
+.play-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+.album-cover:hover .play-overlay {
+    opacity: 1;
+}
+.song-info {
+    flex: 1;
+}
+.song-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.song-artist {
+    font-size: 0.9rem;
+    color: #555;
+}
+.song-description {
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+audio {
+    width: 100%;
+    margin-top: 5px;
+    border-radius: 10px;
+}
+
+/* COMFORT BUTTON */
+.comfort-btn {
+    margin: 30px 0;
+    text-align: center;
+}
+.comfort-btn button {
+    padding: 15px 25px;
+    font-size: 1rem;
+    border-radius: 25px;
+    border: none;
+    background-color: #81d4fa;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.comfort-btn button:hover {
+    background-color: #4fc3f7;
+}
+.comfort-message {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-style: italic;
+    text-align: center;
+}
+
+/* YEARNING SECTION */
+.yearning {
+    margin: 30px 0;
+    background: rgba(255,255,255,0.4);
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+.yearning p {
+    margin: 10px 0;
+    font-size: 0.95rem;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin: 40px 0 20px 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating shapes -->
+<div class="floating" style="width:100px; height:100px; top:10%; left:20%; background:#ffccbc;"></div>
+<div class="floating" style="width:80px; height:80px; top:50%; left:70%; background:#b2dfdb;"></div>
+<div class="floating" style="width:120px; height:120px; top:70%; left:40%; background:#ffe082;"></div>
+
+<div class="container">
+
+<header>a little something 💛</header>
+
+<!-- Playlist -->
+<div class="playlist">
+    <div class="song">
+        <div class="album-cover">
+            <img src="images/iris.jpg" alt="iris album">
+            <div class="play-overlay">▶</div>
+        </div>
+        <div class="song-info">
+            <div class="song-title">iris</div>
+            <div class="song-artist">goo goo dolls</div>
+            <div class="song-description">i dedicated this to you because loving you made me honest with my feelings. even when it meant being vulnerable, it felt real, and i never regretted that.</div>
+            <audio controls>
+                <source src="audio/iris.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="song">
+        <div class="album-cover">
+            <img src="images/ikawatako.jpg" alt="ikaw at ako album">
+            <div class="play-overlay">▶</div>
+        </div>
+        <div class="song-info">
+            <div class="song-title">ikaw at ako</div>
+            <div class="song-artist">johnoy danao</div>
+            <div class="song-description">this song feels like us in the quiet moments. no rush, no expectations, just sincerity and calm that felt natural.</div>
+            <audio controls>
+                <source src="audio/ikawatako.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="song">
+        <div class="album-cover">
+            <img src="images/panata.jpg" alt="panata album">
+            <div class="play-overlay">▶</div>
+        </div>
+        <div class="song-info">
+            <div class="song-title">panata</div>
+            <div class="song-artist">tothapi</div>
+            <div class="song-description">this song feels like choosing to stay genuine, even when things are uncertain. it reminds me of loving with intention, without asking for anything in return.</div>
+            <audio controls>
+                <source src="audio/panata.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="song">
+        <div class="album-cover">
+            <img src="images/sanctuary.jpg" alt="sanctuary album">
+            <div class="play-overlay">▶</div>
+        </div>
+        <div class="song-info">
+            <div class="song-title">sanctuary</div>
+            <div class="song-artist">joji</div>
+            <div class="song-description">this song reminds me of how your presence felt like a safe place. not loud or perfect, just enough to feel at peace.</div>
+            <audio controls>
+                <source src="audio/sanctuary.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="song">
+        <div class="album-cover">
+            <img src="images/theonlyexception.jpg" alt="the only exception album">
+            <div class="play-overlay">▶</div>
+        </div>
+        <div class="song-info">
+            <div class="song-title">the only exception</div>
+            <div class="song-artist">paramore</div>
+            <div class="song-description">this one makes sense to me because you were the reason i allowed myself to believe again, even when i was afraid to.</div>
+            <audio controls>
+                <source src="audio/theonlyexception.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="song">
+        <div class="album-cover">
+            <img src="images/aubrey.jpg" alt="aubrey album">
+            <div class="play-overlay">▶</div>
+        </div>
+        <div class="song-info">
+            <div class="song-title">aubrey</div>
+            <div class="song-artist">bread</div>
+            <div class="song-description">this song feels like loving someone softly and from afar. holding the feeling with care, even when it’s quiet and bittersweet.</div>
+            <audio controls>
+                <source src="audio/aubrey.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+</div>
+
+<!-- Comfort Button -->
+<div class="comfort-btn">
+    <button id="comfortButton">click when things feel heavy</button>
+    <div class="comfort-message" id="comfortMessage"></div>
+</div>
+
+<!-- Yearning Section -->
+<div class="yearning">
+    <p>some moments feel emptier because you’re not here, and that’s okay.</p>
+    <p>i keep noticing small things that remind me of you, quietly.</p>
+    <p>it’s strange how your absence can feel like a presence in my thoughts.</p>
+    <p>i wonder if you ever feel the same gentle tug of longing.</p>
+    <p>i’m learning to carry this quiet missing of you with patience.</p>
+    <p>your laughter echoes in my memory, soft but persistent.</p>
+    <p>there’s a comfort in missing you softly, without expectation.</p>
+    <p>even in the silence, i trace your warmth in my mind.</p>
+    <p>sometimes missing you is like holding a gentle song in my chest.</p>
+    <p>i notice the empty spaces and fill them with quiet gratitude for you.</p>
+</div>
+
+<footer>even if this is just online, every note is for you 💛</footer>
+
+<script>
+/* Comfort Button JS */
+const comfortButton = document.getElementById('comfortButton');
+const comfortMessage = document.getElementById('comfortMessage');
+
+const messages = [
+    "i see you, even when you feel invisible.",
+    "it’s okay to feel everything at once. you don’t have to hide it.",
+    "you are allowed to rest without explanation.",
+    "i understand how heavy it can feel. you don’t have to carry it alone.",
+    "even in silence, your strength shows.",
+    "i hope you remember you are not too much, ever.",
+    "your heart is allowed to feel soft and fragile at the same time.",
+    "it’s okay to pause and just be yourself here.",
+    "i notice the little battles you fight and the courage it takes.",
+    "you don’t need to fix anything. just exist, beautifully, as you are."
+];
+
+comfortButton.addEventListener('click', () => {
+    const randomIndex = Math.floor(Math.random() * messages.length);
+    comfortMessage.textContent = messages[randomIndex];
+});
+</script>
+
+</body>
+  </html>
